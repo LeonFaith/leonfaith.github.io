@@ -105,30 +105,6 @@ body.home > div {
   font-size: 0.8rem;
 }
 
-/* 3D basketball player */
-.bball-wrap {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-bottom: 8px;
-}
-
-.bball-hint {
-  position: absolute;
-  bottom: 12px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 0.62rem;
-  color: rgba(255,255,255,0.55);
-  background: rgba(0,0,0,0.28);
-  padding: 3px 11px;
-  border-radius: 20px;
-  letter-spacing: 0.09em;
-  pointer-events: none;
-  margin: 0;
-  white-space: nowrap;
-}
 
 /* Homepage album strip */
 .home-album-strip {
