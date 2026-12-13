@@ -1,5 +1,6 @@
 ---
 title: "How to Actually Use Claude Code Well"
+icon: "💻"
 date: 2026-04-05
 tags: ["tech", "AI", "tools"]
 draft: false

@@ -1,5 +1,6 @@
 ---
 title: "What Happens to Network Engineers in the Age of AI"
+icon: "🧭"
 date: 2026-04-03
 tags: ["tech", "networking", "career"]
 draft: false

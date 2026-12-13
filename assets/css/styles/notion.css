@@ -289,7 +289,7 @@ html[data-style="notion"] .cl-post-title {
   color: var(--cl-ink);
 }
 html[data-style="notion"] .cl-post-title::before {
-  content: "📄";
+  content: attr(data-emoji);
   margin-right: 0.45rem;
 }
 html[data-style="notion"] .cl-post-card:hover .cl-post-title {
@@ -454,4 +454,92 @@ html[data-style="notion"] .cl-page-icon {
   margin-top: -2.6rem;
   font-size: 4.5rem;
   line-height: 1;
+}
+
+/* ---------- More imagery: icons, gradient covers, photo mosaic ---------- */
+html[data-style="notion"] .cl-now-icon {
+  display: inline-block;
+  width: 1.5rem;
+}
+html[data-style="notion"] .cl-now-row {
+  grid-template-columns: 8rem 1fr;
+}
+
+/* Projects: gallery-view cards with a cover band and page icon */
+html[data-style="notion"] .cl-project-card {
+  position: relative;
+  overflow: hidden;
+  padding-top: 0;
+}
+html[data-style="notion"] .cl-project-cover {
+  display: block;
+  height: 5.5rem;
+  margin: 0 -1rem;
+}
+html[data-style="notion"] .cl-project-icon {
+  display: block;
+  font-size: 2rem;
+  line-height: 1;
+  margin-top: -1.15rem;
+  margin-bottom: 0.1rem;
+}
+html[data-style="notion"] .cl-project-card:not(:has(.cl-project-icon)) .cl-project-cover {
+  margin-bottom: 0.4rem;
+}
+html[data-style="notion"] .cl-grad-1 {
+  background: linear-gradient(135deg, #fbd786 0%, #f7797d 100%);
+}
+html[data-style="notion"] .cl-grad-2 {
+  background: linear-gradient(135deg, #a1c4fd 0%, #6a85b6 100%);
+}
+html[data-style="notion"] .cl-grad-3 {
+  background: linear-gradient(135deg, #d4fc79 0%, #56ab8f 100%);
+}
+html[data-style="notion"] .cl-grad-4 {
+  background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+}
+html.dark[data-style="notion"] [class*="cl-grad-"] {
+  filter: saturate(0.8) brightness(0.85);
+}
+
+/* Gallery: photo mosaic, first photo large */
+html[data-style="notion"] .cl-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 9.5rem;
+  gap: 6px;
+  margin-bottom: 0.75rem;
+}
+html[data-style="notion"] .cl-photo {
+  display: block;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--nt-callout);
+}
+html[data-style="notion"] .cl-photo:first-child {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+html[data-style="notion"] .cl-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  margin: 0;
+  transition: transform 0.4s ease, filter 0.2s ease;
+}
+html[data-style="notion"] .cl-photo:hover img {
+  transform: scale(1.03);
+  filter: brightness(0.92);
+}
+html[data-style="notion"] .home-album-card {
+  flex-basis: 180px;
+}
+@media (max-width: 640px) {
+  html[data-style="notion"] .cl-photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 7.5rem;
+  }
+  html[data-style="notion"] .cl-photo:nth-child(n + 4) {
+    display: none;
+  }
 }

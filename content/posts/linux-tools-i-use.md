@@ -1,5 +1,6 @@
 ---
 title: "Linux CLI Tools I Actually Use"
+icon: "🐧"
 date: 2026-01-10
 tags: ["tech"]
 draft: false

@@ -1,5 +1,6 @@
 ---
 title: "Skills and MCP: What They Are, Explained Simply"
+icon: "🔌"
 date: 2026-04-04
 tags: ["tech", "AI"]
 draft: false

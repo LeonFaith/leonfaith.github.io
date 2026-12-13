@@ -1,5 +1,6 @@
 ---
 title: "Networking Notes: BGP and the Internet's Backbone"
+icon: "🛰️"
 date: 2026-03-15
 tags: ["tech", "networking"]
 draft: false

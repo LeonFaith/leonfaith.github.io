@@ -42,7 +42,7 @@
     <div class="cl-now-card">
       {{ range .items }}
         <div class="cl-now-row">
-          <span class="cl-now-label">{{ .label }}</span>
+          <span class="cl-now-label">{{ with .icon }}<span class="cl-now-icon" aria-hidden="true">{{ . }}</span>{{ end }}{{ .label }}</span>
           <span class="cl-now-text">{{ .text | markdownify | emojify }}</span>
         </div>
       {{ end }}
@@ -59,7 +59,7 @@
     <div class="cl-post-list">
       {{ range first .Site.Params.homepage.recentLimit (where .Site.RegularPages "Type" "in" .Site.Params.mainSections) }}
         <a class="cl-post-card" href="{{ .RelPermalink }}">
-          <span class="cl-post-title">{{ .Title | emojify }}</span>
+          <span class="cl-post-title" data-emoji="{{ .Params.icon | default "📄" }}">{{ .Title | emojify }}</span>
           {{ with .Summary }}<span class="cl-post-summary">{{ . | plainify | truncate 140 }}</span>{{ end }}
           <span class="cl-post-meta">
             {{ .Date | time.Format (site.Language.Params.dateFormat | default ":date_long") }}
@@ -78,8 +78,10 @@
       <a href="https://github.com/LeonFaith?tab=repositories" class="cl-more" target="_blank" rel="noopener">GitHub →</a>
     </div>
     <div class="cl-project-grid">
-      {{ range . }}
+      {{ range $i, $p := . }}
         <a class="cl-project-card" href="{{ .url | safeURL }}" target="_blank" rel="noopener">
+          <span class="cl-project-cover cl-grad-{{ add (mod $i 4) 1 }}" aria-hidden="true"></span>
+          {{ with .icon }}<span class="cl-project-icon" aria-hidden="true">{{ . }}</span>{{ end }}
           <span class="cl-project-top">
             <span class="cl-project-name">{{ .name }}</span>
             <span class="cl-project-arrow" aria-hidden="true">↗</span>
@@ -102,6 +104,34 @@
         <h2 class="cl-section-title">Gallery</h2>
         <a href="/gallery/" class="cl-more">View all →</a>
       </div>
+      {{ $photos := slice }}
+      {{ range $albums }}
+        {{ $album := . }}
+        {{ with .Params.photoDir }}
+          {{ $n := 0 }}
+          {{ range readDir (printf "static/img/gallery/%s" .) }}
+            {{ $ext := lower (path.Ext .Name) }}
+            {{ if and (lt $n 4) (not .IsDir) (in (slice ".jpg" ".jpeg" ".png" ".webp") $ext) }}
+              {{/* skip the first image: it is already the album card's cover */}}
+              {{ if gt $n 0 }}
+                {{ $photos = $photos | append (dict "src" (printf "/img/gallery/%s/%s" $album.Params.photoDir .Name) "href" $album.RelPermalink "title" $album.Title) }}
+              {{ end }}
+              {{ $n = add $n 1 }}
+            {{ end }}
+          {{ end }}
+        {{ end }}
+      {{ end }}
+      {{/* Mosaic is only styled by the Notion layer; skip it elsewhere so hidden photos aren't downloaded. */}}
+      {{ if not (or hugo.IsServer (eq site.Params.siteStyle "notion")) }}{{ $photos = slice }}{{ end }}
+      {{ with first 5 $photos }}
+        <div class="cl-photo-grid">
+          {{ range . }}
+            <a class="cl-photo" href="{{ .href }}" title="{{ .title }}">
+              <img src="{{ .src }}" alt="{{ .title }}" loading="lazy" decoding="async" />
+            </a>
+          {{ end }}
+        </div>
+      {{ end }}
       <div class="home-album-strip">
         {{ range $albums }}
           {{ $photoDir := .Params.photoDir }}

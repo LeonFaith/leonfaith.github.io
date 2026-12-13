@@ -2,10 +2,14 @@
 updated: "December 2026"
 items:
   - label: Building
+    icon: "🛠️"
     text: MCP servers and Claude Code workflows for network automation
   - label: Learning
+    icon: "📚"
     text: Agentic design patterns, and how to make AI tools safe on real networks
   - label: Writing
+    icon: "✍️"
     text: What being a network engineer looks like in the age of AI
   - label: Watching
+    icon: "🏀"
     text: Spurs basketball, every game I can catch 🏀

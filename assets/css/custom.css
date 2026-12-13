@@ -801,6 +801,10 @@ body.home .cl-project-card {
 
 /* Notion-style cover and page icon: markup is always present, shown only by styles/notion.css */
 .cl-cover,
-.cl-page-icon {
+.cl-page-icon,
+.cl-now-icon,
+.cl-project-cover,
+.cl-project-icon,
+.cl-photo-grid {
   display: none;
 }
