@@ -444,8 +444,13 @@ html[data-style="notion"] .cl-cover {
   width: 100vw;
   margin-left: calc(50% - 50vw);
   margin-top: -0.5rem;
-  height: clamp(170px, 30vh, 280px);
-  background: url("/img/background.jpg") center 45% / cover no-repeat;
+  height: clamp(320px, 62vh, 640px);
+  background: url("/img/background.jpg") center 50% / cover no-repeat;
+}
+@media (max-width: 640px) {
+  html[data-style="notion"] .cl-cover {
+    height: clamp(260px, 48vh, 420px);
+  }
 }
 html[data-style="notion"] .cl-page-icon {
   display: block;
