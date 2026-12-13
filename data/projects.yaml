@@ -1,0 +1,17 @@
+# "Projects" grid on the homepage. Order here = order on the page.
+- name: MCP Container Lab
+  description: Hands-on Docker + MCP server lab for network engineers, with containerized network automation tools.
+  url: https://github.com/LeonFaith/mcp-container-demo
+  tag: Python · MCP
+- name: Ansible Network Automation
+  description: Course work and playbooks from learning to automate network devices with Ansible.
+  url: https://github.com/LeonFaith/Ansible_Course
+  tag: Python · Ansible
+- name: Jinja2 Config Templates
+  description: Generating network configs from templates and data with Jinja2.
+  url: https://github.com/LeonFaith/Jinja2
+  tag: Python · Jinja2
+- name: This website
+  description: My blog and photo gallery, built with Hugo and deployed with GitHub Actions.
+  url: https://github.com/LeonFaith/leonfaith.github.io
+  tag: Hugo

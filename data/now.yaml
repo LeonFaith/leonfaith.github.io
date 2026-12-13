@@ -1,0 +1,11 @@
+# "Now" card on the homepage. Edit freely; keep each line short.
+updated: "December 2026"
+items:
+  - label: Building
+    text: MCP servers and Claude Code workflows for network automation
+  - label: Learning
+    text: Agentic design patterns, and how to make AI tools safe on real networks
+  - label: Writing
+    text: What being a network engineer looks like in the age of AI
+  - label: Watching
+    text: Spurs basketball, every game I can catch 🏀

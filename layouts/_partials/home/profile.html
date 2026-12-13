@@ -31,6 +31,23 @@
 
 {{ with .Content }}<section class="prose dark:prose-invert">{{ . | emojify }}</section>{{ end }}
 
+{{ with site.Data.now }}
+  <section class="cl-section">
+    <div class="cl-section-head">
+      <h2 class="cl-section-title">Now</h2>
+      {{ with .updated }}<span class="cl-now-updated">Updated {{ . }}</span>{{ end }}
+    </div>
+    <div class="cl-now-card">
+      {{ range .items }}
+        <div class="cl-now-row">
+          <span class="cl-now-label">{{ .label }}</span>
+          <span class="cl-now-text">{{ .text | markdownify | emojify }}</span>
+        </div>
+      {{ end }}
+    </div>
+  </section>
+{{ end }}
+
 {{ if .Site.Params.homepage.showRecent | default false }}
   <section class="cl-section">
     <div class="cl-section-head">
@@ -46,6 +63,27 @@
             {{ .Date | time.Format (site.Language.Params.dateFormat | default ":date_long") }}
             · {{ .ReadingTime }} min read
           </span>
+        </a>
+      {{ end }}
+    </div>
+  </section>
+{{ end }}
+
+{{ with site.Data.projects }}
+  <section class="cl-section">
+    <div class="cl-section-head">
+      <h2 class="cl-section-title">Projects</h2>
+      <a href="https://github.com/LeonFaith?tab=repositories" class="cl-more" target="_blank" rel="noopener">GitHub →</a>
+    </div>
+    <div class="cl-project-grid">
+      {{ range . }}
+        <a class="cl-project-card" href="{{ .url | safeURL }}" target="_blank" rel="noopener">
+          <span class="cl-project-top">
+            <span class="cl-project-name">{{ .name }}</span>
+            <span class="cl-project-arrow" aria-hidden="true">↗</span>
+          </span>
+          <span class="cl-project-desc">{{ .description }}</span>
+          {{ with .tag }}<span class="cl-project-tag">{{ . }}</span>{{ end }}
         </a>
       {{ end }}
     </div>
