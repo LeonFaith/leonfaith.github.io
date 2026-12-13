@@ -264,6 +264,9 @@
           throw new Error("This entry changed somewhere else. Your text is kept as a draft; reopen the entry to compare.");
         }
         if (res.status === 401) throw new Error("Your token has expired. Sign out and unlock again.");
+        if (res.status === 403 || res.status === 404) {
+          throw new Error("Save refused: the token needs Contents: Read and write on " + REPO + ". Your text is kept as a draft.");
+        }
         if (!res.ok) throw new Error("Save failed (" + res.status + "). Your text is kept as a draft.");
         return res.json();
       })
