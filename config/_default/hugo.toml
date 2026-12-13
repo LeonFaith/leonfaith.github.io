@@ -1,3 +1,4 @@
+baseURL = "https://leonfaith.github.io/"
 theme = "congo"
 defaultContentLanguage = "en"
 enableRobotsTXT = true
