@@ -1,0 +1,40 @@
+/* Claude-inspired scheme: warm cream neutrals + terracotta accent */
+:root {
+  --color-neutral: 250, 249, 245;      /* #FAF9F5 page background (light) */
+  /* Warm neutrals */
+  --color-neutral-50: 245, 244, 238;
+  --color-neutral-100: 240, 238, 230;
+  --color-neutral-200: 229, 227, 218;
+  --color-neutral-300: 212, 209, 198;
+  --color-neutral-400: 168, 164, 152;
+  --color-neutral-500: 125, 121, 111;
+  --color-neutral-600: 94, 91, 83;
+  --color-neutral-700: 61, 59, 54;
+  --color-neutral-800: 38, 38, 36;     /* #262624 page background (dark) */
+  --color-neutral-900: 20, 20, 19;     /* #141413 ink */
+  --color-neutral-950: 13, 13, 12;
+  /* Terracotta */
+  --color-primary-50: 252, 243, 238;
+  --color-primary-100: 248, 228, 218;
+  --color-primary-200: 240, 200, 182;
+  --color-primary-300: 231, 164, 136;
+  --color-primary-400: 217, 119, 87;   /* #D97757 */
+  --color-primary-500: 201, 100, 66;   /* #C96442 */
+  --color-primary-600: 179, 84, 52;
+  --color-primary-700: 150, 68, 41;
+  --color-primary-800: 120, 55, 35;
+  --color-primary-900: 92, 43, 29;
+  --color-primary-950: 58, 27, 18;
+  /* Warm brown (inline code, accents) */
+  --color-secondary-50: 249, 245, 240;
+  --color-secondary-100: 241, 233, 222;
+  --color-secondary-200: 226, 211, 192;
+  --color-secondary-300: 206, 184, 156;
+  --color-secondary-400: 184, 153, 117;
+  --color-secondary-500: 160, 125, 89;
+  --color-secondary-600: 133, 101, 70;
+  --color-secondary-700: 110, 82, 57;
+  --color-secondary-800: 86, 64, 45;
+  --color-secondary-900: 64, 48, 35;
+  --color-secondary-950: 40, 30, 22;
+}

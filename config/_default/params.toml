@@ -1,5 +1,6 @@
-colorScheme = "ocean"
-defaultAppearance = "dark"
+colorScheme = "claude"
+defaultAppearance = "light"
+defaultThemeColor = "#FAF9F5"
 autoSwitchAppearance = true
 
 enableSearch = true

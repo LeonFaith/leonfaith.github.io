@@ -1,17 +1,66 @@
+{{ $author := site.Language.Params.Author }}
+<section class="cl-hero not-prose">
+  <p class="cl-eyebrow">Hi there, I'm</p>
+  <h1 class="cl-hero-title">{{ $author.name | default site.Title }}</h1>
+  {{ with $author.headline }}
+    <p class="cl-hero-sub">{{ . | markdownify | emojify }}</p>
+  {{ end }}
+  {{ with $author.bio }}
+    <p class="cl-hero-bio">{{ . | markdownify | emojify }}</p>
+  {{ end }}
+  <div class="cl-hero-actions">
+    <a class="cl-btn cl-btn-primary" href="{{ "posts/" | relLangURL }}">Read the blog</a>
+    <a class="cl-btn" href="{{ "about/" | relLangURL }}">About me</a>
+    {{ with $author.links }}
+      {{ range $links := . }}
+        {{ range $name, $url := $links }}
+          <a
+            class="cl-icon-btn"
+            href="{{ $url | safeURL }}"
+            target="_blank"
+            rel="me noopener noreferrer"
+            aria-label="{{ $name | title }}"
+            title="{{ $name | title }}"
+            >{{ partial "icon.html" $name }}</a
+          >
+        {{ end }}
+      {{ end }}
+    {{ end }}
+  </div>
+</section>
 
-{{ partial "profile.html" }}
-<section class="prose dark:prose-invert">{{ .Content | emojify }}</section>
-{{ partial "recent-articles.html" . }}
+{{ with .Content }}<section class="prose dark:prose-invert">{{ . | emojify }}</section>{{ end }}
+
+{{ if .Site.Params.homepage.showRecent | default false }}
+  <section class="cl-section">
+    <div class="cl-section-head">
+      <h2 class="cl-section-title">Recent writing</h2>
+      <a href="{{ "posts/" | relLangURL }}" class="cl-more">All posts →</a>
+    </div>
+    <div class="cl-post-list">
+      {{ range first .Site.Params.homepage.recentLimit (where .Site.RegularPages "Type" "in" .Site.Params.mainSections) }}
+        <a class="cl-post-card" href="{{ .RelPermalink }}">
+          <span class="cl-post-title">{{ .Title | emojify }}</span>
+          {{ with .Summary }}<span class="cl-post-summary">{{ . | plainify | truncate 140 }}</span>{{ end }}
+          <span class="cl-post-meta">
+            {{ .Date | time.Format (site.Language.Params.dateFormat | default ":date_long") }}
+            · {{ .ReadingTime }} min read
+          </span>
+        </a>
+      {{ end }}
+    </div>
+  </section>
+{{ end }}
 
 {{/* Gallery preview */}}
 {{ $galleryPage := .Site.GetPage "/gallery" }}
 {{ if $galleryPage }}
   {{ $albums := $galleryPage.Sections }}
   {{ if $albums }}
-    <div class="mt-10">
-      <div class="flex items-center justify-between mb-4">
-        <h2 class="text-2xl font-extrabold m-0">Gallery</h2>
-        <a href="/gallery/" class="text-sm text-primary-600 dark:text-primary-400 hover:underline">View all →</a>
+    <section class="cl-section">
+      <div class="cl-section-head">
+        <h2 class="cl-section-title">Gallery</h2>
+        <a href="/gallery/" class="cl-more">View all →</a>
       </div>
       <div class="home-album-strip">
         {{ range $albums }}
@@ -39,6 +88,6 @@
           </a>
         {{ end }}
       </div>
-    </div>
+    </section>
   {{ end }}
 {{ end }}
