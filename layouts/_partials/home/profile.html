@@ -1,5 +1,7 @@
 {{ $author := site.Language.Params.Author }}
+<div class="cl-cover" aria-hidden="true"></div>
 <section class="cl-hero not-prose">
+  <div class="cl-page-icon" aria-hidden="true">👋</div>
   <p class="cl-eyebrow">Hi there, I'm</p>
   <h1 class="cl-hero-title">{{ $author.name | default site.Title }}</h1>
   {{ with $author.headline }}

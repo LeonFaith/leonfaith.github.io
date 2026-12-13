@@ -798,3 +798,9 @@ body.home .cl-project-card {
     transform: none;
   }
 }
+
+/* Notion-style cover and page icon: markup is always present, shown only by styles/notion.css */
+.cl-cover,
+.cl-page-icon {
+  display: none;
+}

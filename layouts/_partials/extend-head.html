@@ -4,3 +4,109 @@
   rel="stylesheet"
   href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600&display=swap"
 />
+
+{{/* Alternate site styles. "claude" is the base layer (custom.css).
+     The live site loads only the style chosen in params.siteStyle;
+     the local preview server loads every style plus a switcher. */}}
+{{ $chosen := site.Params.siteStyle | default "claude" }}
+{{ $styles := slice }}
+{{ if hugo.IsServer }}
+  {{ $styles = slice "apple" "notion" }}
+{{ else if ne $chosen "claude" }}
+  {{ $styles = slice $chosen }}
+{{ end }}
+{{ range $styles }}
+  {{ with resources.Get (printf "css/styles/%s.css" .) }}
+    {{ $css := . | resources.Minify | resources.Fingerprint "sha256" }}
+    <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" />
+  {{ end }}
+{{ end }}
+
+{{ if hugo.IsServer }}
+  <style>
+    .style-switch {
+      position: fixed;
+      left: 1rem;
+      bottom: 1rem;
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(20, 20, 19, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+      font: 500 13px/1 ui-sans-serif, system-ui, -apple-system, sans-serif;
+    }
+    .style-switch span {
+      color: rgba(255, 255, 255, 0.55);
+      padding: 0 8px 0 10px;
+    }
+    .style-switch button {
+      color: rgba(255, 255, 255, 0.85);
+      padding: 8px 12px;
+      border-radius: 999px;
+    }
+    .style-switch button:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .style-switch button[aria-pressed="true"] {
+      background: #fff;
+      color: #141413;
+    }
+  </style>
+  <script>
+    (function () {
+      var KEY = "site.style";
+      var STYLES = ["claude", "apple", "notion"];
+      var root = document.documentElement;
+      var fromUrl = new URLSearchParams(location.search).get("style");
+      var saved = null;
+      try {
+        saved = localStorage.getItem(KEY);
+      } catch (e) {}
+      var pick = STYLES.indexOf(fromUrl) >= 0 ? fromUrl : STYLES.indexOf(saved) >= 0 ? saved : null;
+      if (pick) root.setAttribute("data-style", pick);
+
+      function set(s) {
+        root.setAttribute("data-style", s);
+        try {
+          localStorage.setItem(KEY, s);
+        } catch (e) {}
+        var u = new URL(location.href);
+        if (u.searchParams.has("style")) {
+          u.searchParams.set("style", s);
+          history.replaceState(null, "", u);
+        }
+        sync();
+      }
+      function sync() {
+        var cur = root.getAttribute("data-style");
+        document.querySelectorAll(".style-switch button").forEach(function (b) {
+          b.setAttribute("aria-pressed", b.dataset.s === cur ? "true" : "false");
+        });
+      }
+      document.addEventListener("DOMContentLoaded", function () {
+        var bar = document.createElement("aside");
+        bar.className = "style-switch";
+        bar.setAttribute("role", "group");
+        bar.setAttribute("aria-label", "Preview site style");
+        bar.innerHTML = "<span>Style</span>";
+        STYLES.forEach(function (s) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.dataset.s = s;
+          b.textContent = s.charAt(0).toUpperCase() + s.slice(1);
+          b.addEventListener("click", function () {
+            set(s);
+          });
+          bar.appendChild(b);
+        });
+        document.body.appendChild(bar);
+        sync();
+      });
+    })();
+  </script>
+{{ end }}

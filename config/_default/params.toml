@@ -1,6 +1,7 @@
 colorScheme = "claude"
+siteStyle = "apple" # claude | apple | notion (design layer on top of colorScheme)
 defaultAppearance = "light"
-defaultThemeColor = "#FAF9F5"
+defaultThemeColor = "#FFFFFF"
 autoSwitchAppearance = true
 
 enableSearch = true
