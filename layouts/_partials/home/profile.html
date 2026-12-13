@@ -31,7 +31,7 @@
 
 {{ with .Content }}<section class="prose dark:prose-invert">{{ . | emojify }}</section>{{ end }}
 
-{{ with site.Data.now }}
+{{ with hugo.Data.now }}
   <section class="cl-section">
     <div class="cl-section-head">
       <h2 class="cl-section-title">Now</h2>
@@ -69,7 +69,7 @@
   </section>
 {{ end }}
 
-{{ with site.Data.projects }}
+{{ with hugo.Data.projects }}
   <section class="cl-section">
     <div class="cl-section-head">
       <h2 class="cl-section-title">Projects</h2>
