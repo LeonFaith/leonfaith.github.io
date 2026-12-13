@@ -1,0 +1,65 @@
+{{ define "main" }}
+{{ $algorithm := .Site.Params.fingerprintAlgorithm | default "sha256" }}
+{{ $css := resources.Get "css/journal.css" | resources.Minify | resources.Fingerprint $algorithm }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" />
+<meta name="referrer" content="no-referrer" />
+
+<div
+  id="journal-app"
+  data-repo="{{ .Site.Params.journal.repo }}"
+  data-branch="{{ .Site.Params.journal.branch | default "main" }}"
+>
+  {{/* Locked state: nothing private is on this page until a valid token is entered. */}}
+  <section id="j-gate" class="j-gate" hidden>
+    <div class="j-gate-card">
+      <p class="cl-eyebrow">Private</p>
+      <h1 class="j-gate-title">Journal</h1>
+      <p class="j-gate-text">This space is private. Enter your access token to continue.</p>
+      <form id="j-gate-form" autocomplete="off">
+        <label class="j-label" for="j-token">Access token</label>
+        <input id="j-token" class="j-input" type="password" spellcheck="false" autocapitalize="off" placeholder="github_pat_…" required />
+        <label class="j-check">
+          <input id="j-remember" type="checkbox" checked />
+          <span>Remember on this device</span>
+        </label>
+        <button class="cl-btn cl-btn-primary j-gate-btn" type="submit">Unlock</button>
+        <p id="j-gate-error" class="j-error" role="alert" hidden></p>
+      </form>
+    </div>
+  </section>
+
+  <section id="j-main" class="j-main" hidden>
+    <aside class="j-sidebar">
+      <button id="j-today" class="cl-btn cl-btn-primary j-full" type="button">Today</button>
+      <label class="j-label" for="j-date">Go to date</label>
+      <input id="j-date" class="j-input" type="date" />
+      <nav id="j-list" class="j-list" aria-label="Entries"></nav>
+      <button id="j-signout" class="j-link" type="button">Sign out</button>
+    </aside>
+
+    <div class="j-editor">
+      <div class="j-toolbar">
+        <div class="j-title-wrap">
+          <h1 id="j-title" class="j-title"></h1>
+          <span id="j-status" class="j-status" aria-live="polite"></span>
+        </div>
+        <div class="j-actions">
+          <div class="j-seg" role="tablist" aria-label="View mode">
+            <button type="button" data-mode="write">Write</button>
+            <button type="button" data-mode="split">Split</button>
+            <button type="button" data-mode="preview">Preview</button>
+          </div>
+          <button id="j-save" class="cl-btn cl-btn-primary" type="button" title="Save (⌘S / Ctrl+S)">Save</button>
+        </div>
+      </div>
+      <div id="j-panes" class="j-panes">
+        <textarea id="j-text" class="j-text" spellcheck="true" placeholder="What's on your mind today?"></textarea>
+        <article id="j-preview" class="j-preview prose dark:prose-invert"></article>
+      </div>
+    </div>
+  </section>
+</div>
+
+{{ $js := resources.Get "js/journal.js" | resources.Minify | resources.Fingerprint $algorithm }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+{{ end }}

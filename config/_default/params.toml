@@ -35,3 +35,8 @@ enableImageLazyLoading = true
 [list]
   showCards = true
   groupByYear = true
+
+# Private journal at /journal/: entries live in this private repo.
+[journal]
+  repo = "LeonFaith/journal"
+  branch = "main"
