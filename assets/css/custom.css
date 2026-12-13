@@ -520,3 +520,87 @@ html.dark #TableOfContents a {
 details:has(#TableOfContents) > div {
   border-left: 1px solid var(--cl-border);
 }
+
+/* ---------- Home: photo background ----------
+   The homepage keeps the original photo with a warm dark wash,
+   in both light and dark mode; Claude-style type and cards sit on top. */
+body.home {
+  background-image: url('/img/background.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  color: rgb(var(--color-neutral)) !important;
+
+  --cl-accent: rgb(var(--color-primary-300));
+  --cl-border: rgba(250, 249, 245, 0.16);
+  --cl-card: rgba(31, 30, 29, 0.55);
+  --cl-card-hover: rgba(38, 38, 36, 0.72);
+  --cl-ink: rgb(var(--color-neutral));
+  --cl-muted: rgba(250, 249, 245, 0.72);
+}
+body.home::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20, 18, 16, 0.5) 0%, rgba(20, 18, 16, 0.62) 100%);
+  z-index: 0;
+  pointer-events: none;
+}
+body.home > div:not(#the-top),
+body.home > header {
+  position: relative;
+  z-index: 1;
+}
+body.home > #the-top {
+  z-index: 2;
+}
+
+body.home header,
+body.home header nav > div:first-child a,
+body.home footer,
+body.home footer * {
+  color: rgba(250, 249, 245, 0.92) !important;
+}
+body.home header nav ul a,
+body.home header nav ul button,
+body.home header nav ul span {
+  color: rgba(250, 249, 245, 0.78) !important;
+}
+body.home header nav ul a:hover,
+body.home header nav ul a:hover span,
+body.home header nav ul button:hover,
+body.home header nav ul button:hover span {
+  color: #fff !important;
+}
+body.home footer {
+  border-top-color: rgba(250, 249, 245, 0.16);
+}
+
+body.home .cl-hero-title {
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.25);
+}
+body.home .cl-hero-sub {
+  color: rgba(250, 249, 245, 0.92) !important;
+}
+body.home .cl-post-summary {
+  color: rgba(250, 249, 245, 0.78) !important;
+}
+body.home .cl-post-card,
+body.home .cl-btn:not(.cl-btn-primary) {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+body.home .cl-post-card:hover {
+  background: var(--cl-card-hover);
+  border-color: rgba(var(--color-primary-300), 0.6);
+  box-shadow: none;
+}
+body.home .cl-btn-primary {
+  background: rgb(var(--color-primary-500));
+  border-color: rgb(var(--color-primary-500));
+}
+body.home .cl-icon-btn:hover {
+  color: #fff;
+  background: rgba(250, 249, 245, 0.12);
+}
