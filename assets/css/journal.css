@@ -87,9 +87,15 @@ html.dark .j-error {
 }
 
 /* ---------- Layout ---------- */
+/* The journal uses the full window width instead of the blog's column. */
+body.journal-page {
+  max-width: none;
+  padding-left: clamp(1rem, 3vw, 2.5rem);
+  padding-right: clamp(1rem, 3vw, 2.5rem);
+}
 .j-main {
   display: grid;
-  grid-template-columns: 13rem 1fr;
+  grid-template-columns: 12rem 1fr;
   gap: 1.5rem;
   align-items: start;
   padding-bottom: 2rem;
@@ -195,12 +201,36 @@ html.dark .j-entry:hover {
 /* ---------- Editor ---------- */
 .j-editor {
   min-width: 0;
+  container-type: inline-size;
+}
+.j-main.side-hidden {
+  grid-template-columns: 1fr;
+}
+.j-main.side-hidden .j-sidebar {
+  display: none;
+}
+.j-toolbar > .j-icon-btn {
+  margin-right: -0.25rem;
+}
+.j-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 10px;
+  color: var(--cl-muted);
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+.j-icon-btn:hover {
+  color: var(--cl-accent);
+  background: rgba(var(--color-primary-400), 0.1);
 }
 .j-toolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
   gap: 0.75rem;
   margin-bottom: 0.9rem;
 }
@@ -235,6 +265,7 @@ html.dark .j-status[data-kind="error"] {
   color: rgb(var(--color-primary-300));
 }
 .j-actions {
+  margin-left: auto;
   display: flex;
   align-items: center;
   gap: 0.6rem;
@@ -329,8 +360,33 @@ html.dark .j-seg button[aria-pressed="true"] {
 }
 .j-preview input[type="checkbox"] {
   margin: 0 0.35rem 0 0;
+  cursor: pointer;
+  width: 1rem;
+  height: 1rem;
+  vertical-align: -0.12em;
   accent-color: rgb(var(--color-primary-500));
 }
 .j-preview img {
   border-radius: 10px;
+}
+
+/* Split stacks top/bottom whenever the editor is too narrow for two columns. */
+@container (max-width: 760px) {
+  .j-panes[data-mode="split"] {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    height: auto;
+  }
+  .j-panes[data-mode="split"] > * {
+    height: 48vh;
+    min-height: 16rem;
+  }
+}
+
+.j-preview li.j-task-item {
+  list-style: none;
+  margin-left: -1.3em;
+}
+.j-preview li.j-task-item::marker {
+  content: "";
 }

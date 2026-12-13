@@ -29,7 +29,7 @@
   </section>
 
   <section id="j-main" class="j-main" hidden>
-    <aside class="j-sidebar">
+    <aside id="j-sidebar" class="j-sidebar">
       <button id="j-today" class="cl-btn cl-btn-primary j-full" type="button">Today</button>
       <label class="j-label" for="j-date">Go to date</label>
       <input id="j-date" class="j-input" type="date" />
@@ -39,6 +39,9 @@
 
     <div class="j-editor">
       <div class="j-toolbar">
+        <button id="j-side-toggle" class="j-icon-btn" type="button" aria-controls="j-sidebar" aria-expanded="true" title="Hide entry list">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16"/></svg>
+        </button>
         <div class="j-title-wrap">
           <h1 id="j-title" class="j-title"></h1>
           <span id="j-status" class="j-status" aria-live="polite"></span>

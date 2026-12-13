@@ -352,10 +352,11 @@
       var base = items[i].indent, ordered = items[i].ordered;
       var out = ordered ? "<ol>" : "<ul>";
       while (i < items.length && items[i].indent === base && items[i].ordered === ordered) {
-        var t = items[i].text, li;
-        var task = /^\[( |x|X)\]\s+(.*)$/.exec(t);
+        var t = items[i].text, li, liClass = "";
+        var task = /^\[( |x|X)\](?:\s+(.*))?$/.exec(t);
         if (task) {
-          li = '<input type="checkbox" disabled' + (task[1] === " " ? "" : " checked") + " /> " + inline(task[2]);
+          liClass = ' class="j-task-item"';
+          li = '<input type="checkbox" class="j-task" data-line="' + items[i].line + '"' + (task[1] === " " ? "" : " checked") + " /> " + inline(task[2] || "");
         } else {
           li = inline(t);
         }
@@ -365,7 +366,7 @@
           li += r.html;
           i = r.i;
         }
-        out += "<li>" + li + "</li>";
+        out += "<li" + liClass + ">" + li + "</li>";
       }
       return { html: out + (ordered ? "</ol>" : "</ul>"), i: i };
     }
@@ -374,7 +375,8 @@
     return html;
   }
 
-  function md(src) {
+  function md(src, offset) {
+    offset = offset || 0;
     var lines = esc(src.replace(/\r\n?/g, "\n")).split("\n");
     var out = [], i = 0;
     while (i < lines.length) {
@@ -396,11 +398,11 @@
       }
       if (/^\s*(\*{3,}|-{3,}|_{3,})\s*$/.test(line)) { out.push("<hr />"); i++; continue; }
       if (/^\s*&gt;/.test(line)) {
-        var q = [];
+        var q = [], qStart = i;
         while (i < lines.length && /^\s*&gt;/.test(lines[i])) q.push(lines[i++].replace(/^\s*&gt;\s?/, ""));
         // unescape so the nested pass escapes exactly once
         var inner = q.join("\n").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");
-        out.push("<blockquote>" + md(inner) + "</blockquote>");
+        out.push("<blockquote>" + md(inner, offset + qStart) + "</blockquote>");
         continue;
       }
       if (line.indexOf("|") !== -1 && i + 1 < lines.length && TABLE_SEP_RE.test(lines[i + 1])) {
@@ -419,7 +421,7 @@
         while (i < lines.length) {
           var lm = LIST_RE.exec(lines[i]);
           if (lm) {
-            items.push({ indent: lm[1].replace(/\t/g, "    ").length, ordered: /\d/.test(lm[2]), text: lm[3] });
+            items.push({ indent: lm[1].replace(/\t/g, "    ").length, ordered: /\d/.test(lm[2]), text: lm[3], line: offset + i });
             i++;
           } else if (items.length && /^\s+\S/.test(lines[i])) {
             items[items.length - 1].text += " " + lines[i].trim();
@@ -516,6 +518,35 @@
       e.preventDefault();
       save();
     }
+  });
+
+  var TASK_LINE_RE = /^(\s*(?:>\s*)*(?:[-*+]|\d+[.)])\s+\[)( |x|X)(\])/;
+  preview.addEventListener("change", function (e) {
+    var box = e.target;
+    if (!box.classList || !box.classList.contains("j-task")) return;
+    var lines = text.value.split("\n");
+    var n = +box.dataset.line;
+    if (!TASK_LINE_RE.test(lines[n] || "")) { render(); return; }
+    lines[n] = lines[n].replace(TASK_LINE_RE, function (_, a, mark, b) { return a + (box.checked ? "x" : " ") + b; });
+    var scroll = preview.scrollTop;
+    text.value = lines.join("\n");
+    text.dispatchEvent(new Event("input"));
+    clearTimeout(renderTimer);
+    render();
+    preview.scrollTop = scroll;
+  });
+
+  var SIDE_KEY = "journal.sidebar";
+  function setSidebar(open) {
+    main.classList.toggle("side-hidden", !open);
+    var b = $("j-side-toggle");
+    b.setAttribute("aria-expanded", String(open));
+    b.title = open ? "Hide entry list" : "Show entry list";
+    localStorage.setItem(SIDE_KEY, open ? "open" : "hidden");
+  }
+  setSidebar(localStorage.getItem(SIDE_KEY) !== "hidden");
+  $("j-side-toggle").addEventListener("click", function () {
+    setSidebar(main.classList.contains("side-hidden"));
   });
 
   saveBtn.addEventListener("click", save);
